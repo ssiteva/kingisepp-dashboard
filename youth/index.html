@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Пешеходный охват, сценарии развития и исходная оценка квартала молодёжного ДК в Кингисеппе.">
+  <meta property="og:title" content="Кингисепп · Город молодёжи">
+  <meta property="og:description" content="Как реновация ДК меняет пешеходный охват Кингисеппа.">
+  <meta property="og:type" content="website">
+  <title>Кингисепп · Город молодёжи</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="assessment.js"></script>
+  <script defer src="activities.js"></script>
+<style>
+.master-nav{position:relative;z-index:10001;padding:14px clamp(14px,4vw,48px);background:#fff;border-bottom:1px solid #d4d6d0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:Arial,sans-serif;color:#1f2748;font-size:13px;font-weight:600;line-height:1.5}.master-brand{letter-spacing:.08em;text-decoration:none}.master-brand span{color:#7f97b1;letter-spacing:0;font-weight:400}.master-links{display:flex;flex-wrap:wrap;gap:12px 20px}.master-links a{color:#1f2748;text-decoration:none}.master-links a:hover{color:#b65508}.master-links a:focus-visible{outline:2px solid #b65508}.master-nav *{box-sizing:border-box}@media(max-width:600px){.master-nav{display:block}.master-links{margin-top:8px;gap:12px}.master-links a{font-size:12px}} 
+</style><style>:root{--ink:#1f2748;--muted:#7f97b1;--rust:#b65508;--teal:#2f5b43;--line:#d4d6d0;--tint:#e8efe5}h1,h2,h3{color:#1f2748}</style></head>
+<body><div class="master-nav"><a class="master-brand" href="../index.html">КИНГИСЕПП <span> / городской атлас</span></a><div class="master-links"><a href="../index.html#map">Общая карта</a><a href="../history/">История</a><a href="../family/">Семья</a><a href="../youth/">Молодёжь</a></div></div>
+<aside style="margin:12px clamp(14px,4vw,60px);padding:12px;background:#e8efe5;border-left:4px solid #2f5b43;color:#1f2748;font-size:14px"><b>Актуальная проверка:</b> 16 567 жителей сейчас, 27 946 с ДК, 28 348 с ДК и кинотеатром. Подробный бюджет 245,4 / 24,8 млн ₽ за 10 лет и обновлённые карты приведены <a href="../index.html#youth">в общем атласе</a>. Строка 40 млн ₽ ниже относится только к созданию и оснащению по исходной концепции, не к полной стоимости.</aside>  <a class="skip" href="#main">К содержанию</a>
+  <header class="wrap top">
+    <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span> Кингисепп</a>
+    <nav aria-label="Разделы">
+      <a href="#coverage">Охват</a>
+      <a href="#center">Арт-кластер</a>
+      <a href="#places">Площадки</a>
+      <a href="#impacts">Оценки</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy" data-enter>
+        <p class="eyebrow">Проект комплексного развития</p>
+        <h1 id="title">Город<br>молодёжи</h1>
+        <p class="lede">Молодёжный центр, арт-кластер и городские активности в Кингисеппе.</p>
+        <div class="hero-number">
+          <strong id="headline">+11 379</strong>
+          <span id="headline-label">жителей в зоне 15 минут пешком после открытия ДК</span>
+        </div>
+        <a class="primary" href="#coverage">Сравнить охват</a>
+      </div>
+      <div class="map-panel">
+        <div class="map-head">
+          <h2>Карта охвата</h2>
+          <div id="stages" class="segments" role="group" aria-label="Этап проекта"></div>
+        </div>
+        <div class="stage-strip" id="stage-strip" aria-live="polite">
+          <strong id="map-stage"></strong>
+          <span id="map-change"></span>
+        </div>
+        <div class="map-viewport">
+          <canvas id="map" role="img" aria-label="Карта Кингисеппа с культурными площадками и жилыми зданиями"></canvas>
+          <div class="map-tools" role="group" aria-label="Масштаб карты">
+            <button type="button" id="zoom-in" aria-label="Приблизить">+</button>
+            <button type="button" id="zoom-out" aria-label="Отдалить">−</button>
+            <button type="button" id="reset" aria-label="Сбросить масштаб и положение">↺</button>
+          </div>
+          <div class="north" aria-hidden="true">С <span>▲</span></div>
+          <p class="map-scale" id="map-scale" aria-hidden="true"></p>
+        </div>
+        <div class="map-foot">
+          <div class="legend" id="legend">
+            <span><i class="swatch base"></i> Уже в охвате</span>
+            <span><i class="swatch gain"></i> Новый охват</span>
+            <span><i class="swatch beyond"></i> За пределами</span>
+            <span id="context-legend"><i class="swatch context"></i> Другие площадки</span>
+          </div>
+          <div class="segments small" id="minutes" role="group" aria-label="Порог времени для карты"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage" class="section analysis">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Кого охватывает проект</h2>
+          <a class="secondary" href="coverage.csv" download>Скачать расчёт CSV</a>
+        </header>
+        <div class="analysis-layout">
+          <div class="results">
+            <table id="coverage-table">
+              <caption>Жители и здания в зоне пешеходной доступности</caption>
+              <thead><tr><th scope="col">Пешком</th><th scope="col">База</th><th scope="col" id="selected-column">1–5 лет</th><th scope="col">Прирост</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="comparison" id="comparison" aria-live="polite"></div>
+            <p class="muted">Доли рассчитаны от <span id="population"></span> жителей в исходном слое зданий. Охват включает жителей всех возрастов.</p>
+          </div>
+          <div class="options">
+            <div>
+              <h3 id="active-title"></h3>
+              <p id="active-description"></p>
+            </div>
+            <fieldset id="options">
+              <legend>Дополнительные варианты</legend>
+              <label><input id="cinema" type="checkbox"> Уличный кинотеатр</label>
+              <label><input id="links" type="checkbox"> Общий пешеходный маршрут</label>
+            </fieldset>
+            <p id="option-note" class="muted"></p>
+          </div>
+        </div>
+        <div class="diagnostics">
+          <div>
+            <h3>Пешком до проектного ДК</h3>
+            <p id="dk-reach" class="muted"></p>
+            <dl class="data-list" id="routes"></dl>
+          </div>
+          <div>
+            <h3>Кварталы с наибольшим приростом</h3>
+            <dl class="data-list" id="blocks"></dl>
+            <p class="muted" id="block-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="center" class="section wrap project">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">Концепция КИГС</p>
+          <h2>Молодёжный центр и арт-кластер</h2>
+        </div>
+      </header>
+      <div class="project-layout">
+        <div>
+          <ol class="timeline">
+            <li><strong>1–5 лет</strong><div><h3>Молодёжный центр</h3><p>В обновлённом ДК открываются коворкинг, студия граффити и музыки и киноклуб.</p></div></li>
+            <li><strong>6–10 лет</strong><div><h3>Арт-кластер</h3><p>В ДК добавляются резиденции, театр, галерея, мастерские и кофейня. Растёт число форматов занятий и событий.</p></div></li>
+            <li><strong>11–15 лет</strong><div><h3>Межрегиональный центр</h3><p>Арт-кластер принимает участников из других городов. Здесь важно измерять географию аудитории и посещаемость событий.</p></div></li>
+          </ol>
+          <p class="conclusion">После открытия ДК вход и сеть в расчёте остаются прежними. Поэтому пешеходная зона первой, второй и третьей пятилеток совпадает, хотя программа и аудитория меняются.</p>
+        </div>
+        <div class="project-visual" data-moment="concept">
+          <img src="dk-concept.jpg" loading="lazy" width="750" height="750" alt="Концепция реновации ДК с открытой площадкой и стенами для граффити">
+        </div>
+      </div>
+    </section>
+
+    <section id="places" class="section activities">
+      <div class="wrap">
+        <header class="section-head"><h2>Городские активности</h2></header>
+        <div class="project-layout">
+          <div class="place-list">
+            <article><h3>ДК и уличный кинотеатр</h3><p>Киноклуб работает внутри ДК. Уличный кинотеатр — отдельная площадка без подтверждённого года открытия. Его можно включить на карте и сравнить охват.</p></article>
+            <article><h3>Романовка</h3><p>Парк аттракционов показан на карте как часть смежного проекта «Город семьи».</p></article>
+            <article><h3>Молодёжная и прогулочная зоны</h3><p>В концепции также есть спортивные площадки и фестивальная зона. Для расчёта их охвата нужны согласованные входы и этапы запуска.</p></article>
+          </div>
+          <div class="project-visual activity-visual" data-moment="activities">
+            <canvas id="activity-art" role="img" aria-label="Аксонометрия кварталов у Луги с площадками ДК, уличного кинотеатра и парка Романовка"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impacts" class="section wrap impacts">
+      <header class="section-head"><h2>Спрос и доступность</h2></header>
+      <div class="assessment-grid">
+        <div class="results">
+          <h3>До ДК на общественном транспорте</h3>
+          <p class="muted">Таблица сравнивает пеший путь с быстрым вариантом по сети IduEdu, где доступны автобусы. Время модельное, без привязки к конкретному рейсу.</p>
+          <table class="transit-table">
+            <caption class="visually-hidden">Время до ДК по пешеходной и комбинированной сети</caption>
+            <thead><tr><th scope="col">Откуда</th><th scope="col">Пешком</th><th scope="col">С автобусом</th></tr></thead>
+            <tbody id="transit-routes"></tbody>
+          </table>
+          <p class="conclusion" id="transit-result"></p>
+        </div>
+        <div class="results">
+          <h3>Места и спрос</h3>
+          <p id="youth-estimate" class="muted"></p>
+          <label class="model-control" for="demand-level">Участие в занятиях
+            <select id="demand-level">
+              <option value="0.75">Низкое</option>
+              <option value="1" selected>Среднее</option>
+              <option value="1.25">Высокое</option>
+            </select>
+          </label>
+          <table class="estimate-table">
+            <caption>Участники и места в неделю</caption>
+            <thead><tr><th scope="col">Год</th><th scope="col">Спрос</th><th scope="col">Места</th><th scope="col">Баланс</th></tr></thead>
+            <tbody id="demand-rows" aria-live="polite"></tbody>
+          </table>
+          <p class="muted">По одному занятию на участника в неделю. Доля участников и число занятий заданы сценарно.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section assessment-band" id="experience">
+      <div class="wrap">
+        <header class="section-head"><h2>Площадки и аудитория</h2></header>
+        <div class="assessment-grid">
+          <div class="results">
+            <h3>Шум и видимость</h3>
+            <label class="model-control" for="sound-setting">Уровень звука в 10 м
+              <select id="sound-setting">
+                <option value="75">75 дБА</option>
+                <option value="80">80 дБА</option>
+                <option value="85" selected>85 дБА</option>
+                <option value="90">90 дБА</option>
+              </select>
+            </label>
+            <table class="estimate-table" aria-describedby="noise-note">
+              <caption>Здания и жители в зоне от 55 дБА</caption>
+              <thead><tr><th scope="col">Площадка</th><th scope="col">Радиус</th><th scope="col">Здания</th><th scope="col">Жители</th></tr></thead>
+              <tbody id="noise-rows" aria-live="polite"></tbody>
+            </table>
+            <p class="muted" id="noise-note">Условный порог, каждый источник оценён отдельно. Расчёт учитывает расстояние до ближайшего фасада жилого здания. Экранирование, отражения и фон не учтены.</p>
+            <table class="estimate-table" aria-describedby="view-note">
+              <caption>Прямая видимость подхода в радиусе 150 м</caption>
+              <thead><tr><th scope="col">Площадка</th><th scope="col">Видно из узлов</th><th scope="col">Смещение точки</th></tr></thead>
+              <tbody id="view-rows"></tbody>
+            </table>
+            <p class="muted" id="view-note">Условный вход перенесён от проектной точки к ближайшему узлу вне зданий. Проверена прямая видимость по контурам зданий. Рельеф и деревья не учтены.</p>
+          </div>
+          <div class="results">
+            <h3>Аудитория арт-кластера</h3>
+            <p class="muted">Два сценария годовой программы. Посещения и число людей показаны отдельно.</p>
+            <table class="estimate-table">
+              <caption>Аудитория событий за год</caption>
+              <thead><tr><th scope="col">Показатель</th><th scope="col">6–10 лет</th><th scope="col">11–15 лет</th></tr></thead>
+              <tbody id="audience-rows"></tbody>
+            </table>
+            <p class="conclusion" id="audience-change"></p>
+            <p class="muted">Число событий, посещений и доля иногородних заданы сценарно. Повторные посещения — визиты сверх первого для каждого человека.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section economics">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Квартал проектного ДК</h2>
+        </header>
+        <div class="economics-layout">
+          <div class="economy-detail">
+            <h3>Исходная оценка Urbanomy</h3>
+            <dl class="data-list" id="economy"></dl>
+            <p>Прогноз цены и окупаемости требует сценарных ТЭП, полного бюджета, эксплуатационных затрат и доходов. В доступной модели Urbanomy параметры сервисов выключены.</p>
+          </div>
+          <div class="budget">
+            <h3>Создание и оснащение центра</h3>
+            <strong id="budget" class="budget-value">40 млн ₽</strong>
+            <p id="budget-share"></p>
+            <p class="muted">Отдельная строка концепции на первые пять лет. Строительные работы и благоустройство сведены там в общую строку программы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
