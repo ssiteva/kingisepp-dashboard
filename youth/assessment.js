@@ -43,7 +43,7 @@
       const uptake = fraction * multiplier;
       const participants = Math.round(localYouth * uptake);
       const capacity = sessions * seats;
-      return [year,
+      return [({2030:"Первые 5 лет",2036:"6–10 лет",2041:"11–15 лет"})[year],
         [format.format(participants), `${format.format(uptake * 100)} %`],
         [format.format(capacity), `${sessions} × ${seats}`],
         signed.format(capacity - participants)];

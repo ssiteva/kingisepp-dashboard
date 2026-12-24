@@ -206,7 +206,7 @@ function drawMap() {
   scaleLabel.textContent = `${barMetres} м`;
   scaleLabel.style.borderBottom = "2px solid #38604e";
   scaleLabel.style.minWidth = `${barMetres * scale}px`;
-  canvas.setAttribute("aria-label", `Охват за ${state.minutes} мин, этап ${state.stage === "base" ? "База" : state.stage}. ${number.format(active.coverage[band].residents)} жителей. ${mapStages[state.stage][0]}.`);
+  canvas.setAttribute("aria-label", `Охват за ${state.minutes} мин, этап ${({base:"База",2030:"Первые 5 лет",2036:"6–10 лет",2041:"11–15 лет"})[state.stage]}. ${number.format(active.coverage[band].residents)} жителей. ${mapStages[state.stage][0]}.`);
 }
 
 let pendingFrame;
